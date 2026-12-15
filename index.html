@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RC ASVIN FF STORE — Fictional Free Fire Showcase Marketplace</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <meta
+    name="description"
+    content="RC ASVIN FF STORE is a fictional Free Fire gaming-profile showcase and demo marketplace featuring neon UI, search/category filters, WhatsApp enquiry, demo UPI checkout, and a demo admin dashboard."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Background Ambient Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--red" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--purple" aria-hidden="true"></div>
+  <canvas id="ember-canvas" class="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- Demo Disclaimer Top Bar -->
+  <div class="demo-ribbon" role="note">
+    <span class="demo-ribbon__dot"></span>
+    <span>
+      <strong>FICTIONAL SHOWCASE DEMO:</strong> All profiles, prices, UPI checkout &amp; admin tools are simulated UI demos. No real accounts, credentials, OTPs, or payments are processed.
+    </span>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="brand" aria-label="RC ASVIN FF STORE Home">
+        <span class="brand__emblem">
+          <img src="assets/logo.jpg" alt="RC ASVIN FF STORE Logo" class="brand__logo-img" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__title" id="nav-store-name">RC ASVIN FF STORE</span>
+          <span class="brand__subtitle">Fictional Profile Showcase</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#marketplace" class="nav-link">Showcase Vault</a>
+        <a href="#how-it-works" class="nav-link">Demo Guide</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <button type="button" class="nav-link nav-link--btn" id="open-admin-btn">
+          <span class="pulse-badge"></span>
+          Admin Demo
+        </button>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="#marketplace" class="btn btn--ghost btn--sm hide-mobile">Browse Vault</a>
+        <button type="button" class="btn btn--whatsapp btn--sm" id="nav-whatsapp-btn">
+          <span class="btn__icon" aria-hidden="true">💬</span>
+          <span>WhatsApp</span>
+        </button>
+        <button
+          type="button"
+          class="hamburger"
+          id="mobile-menu-btn"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#marketplace" class="mobile-menu__link">Showcase Vault</a>
+      <a href="#how-it-works" class="mobile-menu__link">Demo Guide</a>
+      <a href="#faq" class="mobile-menu__link">FAQ</a>
+      <button type="button" class="mobile-menu__link mobile-menu__btn" id="mobile-admin-btn">
+        Admin Demo Dashboard
+      </button>
+      <button type="button" class="btn btn--whatsapp btn--full" id="mobile-whatsapp-btn">
+        WhatsApp Enquiry (Demo)
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Animated Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__eyebrow">
+            <span class="tag tag--neon">SEASON 2026 SHOWCASE</span>
+            <span class="tag tag--purple">NON-TRANSACTIONAL DEMO</span>
+          </div>
+
+          <h1 class="hero__title">
+            ELITE <span class="text-gradient-fire">CYBER VAULT</span><br />
+            PROFILE SHOWCASE
+          </h1>
+
+          <p class="hero__desc">
+            Explore curated <strong>fictional</strong> Free Fire style profile cards inside
+            <span class="highlight-text">RC ASVIN FF STORE</span>. Filter by tier, inspect rare
+            demo loadouts, test WhatsApp enquiry formatting, preview a simulated UPI checkout UI,
+            and manage demo listings in the live Admin Dashboard.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#marketplace" class="btn btn--primary btn--lg">
+              <span>Explore Demo Vault</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="btn btn--outline btn--lg" id="hero-admin-btn">
+              <span>Open Admin Demo</span>
+            </button>
+          </div>
+
+          <div class="hero__stats" aria-label="Demo Store Statistics">
+            <div class="stat-pill">
+              <span class="stat-pill__value" id="stat-total-profiles">0</span>
+              <span class="stat-pill__label">Demo Profiles</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-pill__value" id="stat-featured-profiles">0</span>
+              <span class="stat-pill__label">Featured Tiers</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-pill__value">100%</span>
+              <span class="stat-pill__label">UI Simulation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Spotlight Preview Card -->
+        <div class="hero__showcase">
+          <div class="spotlight-orbit" aria-hidden="true"></div>
+          <article class="spotlight-card" id="hero-spotlight-card" aria-live="polite">
+            <div class="spotlight-card__scanline" aria-hidden="true"></div>
+            <div class="spotlight-card__header">
+              <span class="badge badge--fire">FEATURED DEMO</span>
+              <span class="spotlight-card__code" id="spotlight-code">#FF-DEMO-01</span>
+            </div>
+            <div class="spotlight-card__art" id="spotlight-art"></div>
+            <div class="spotlight-card__body">
+              <div class="spotlight-card__meta">
+                <span id="spotlight-category">Evo Max</span>
+                <span>•</span>
+                <span id="spotlight-rank">Grandmaster</span>
+              </div>
+              <h2 class="spotlight-card__title" id="spotlight-title">Loading Showcase...</h2>
+              <div class="spotlight-card__specs" id="spotlight-specs"></div>
+              <div class="spotlight-card__footer">
+                <div>
+                  <span class="price-label">Demo Showcase Tag</span>
+                  <div class="price-value" id="spotlight-price">₹0</div>
+                </div>
+                <div class="spotlight-card__actions">
+                  <button type="button" class="btn btn--primary btn--sm" id="spotlight-inspect-btn">
+                    Inspect
+                  </button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="spotlight-next-btn" title="Next featured profile">
+                    Next ↻
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section class="marketplace" id="marketplace">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">DEMO INVENTORY • ₹3,000 – ₹1,00,000</span>
+            <h2 class="section-title">Fictional Free Fire Profile Showcase</h2>
+          </div>
+          <p class="section-subtitle">
+            Browse fictional Free Fire example accounts from ₹3,000 to ₹1,00,000 with full loadout details. All listings are local demo data editable from Admin Demo.
+          </p>
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-box__input"
+              placeholder="Search by title, UID, IGN, Evo gun, Criminal, Sakura..."
+              autocomplete="off"
+            />
+            <button type="button" id="clear-search-btn" class="search-box__clear" hidden aria-label="Clear search">
+              ✕
+            </button>
+          </div>
+
+          <div class="toolbar__controls">
+            <label class="select-wrap">
+              <span class="select-wrap__label">Price</span>
+              <select id="price-range-select" class="select-control">
+                <option value="all">All (₹3,000 – ₹1,00,000)</option>
+                <option value="3k-10k">₹3,000 – ₹10,000</option>
+                <option value="15k-30k">₹15,000 – ₹30,000</option>
+                <option value="50k-100k">₹50,000 – ₹1,00,000</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span class="select-wrap__label">Sort</span>
+              <select id="sort-select" class="select-control">
+                <option value="price-asc">Price: ₹3K → ₹1L</option>
+                <option value="price-desc">Price: ₹1L → ₹3K</option>
+                <option value="featured">Featured First</option>
+                <option value="level-desc">Highest Level</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span class="select-wrap__label">Status</span>
+              <select id="status-select" class="select-control">
+                <option value="all">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Featured">Featured</option>
+                <option value="Hot">Hot</option>
+                <option value="Reserved">Reserved</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="category-pills" id="category-pills" role="tablist" aria-label="Profile Categories">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Results Count Bar -->
+        <div class="results-bar">
+          <p id="results-count" class="results-bar__text">Showing 0 profiles</p>
+          <button type="button" id="reset-filters-btn" class="link-btn" hidden>
+            Reset all filters
+          </button>
+        </div>
+
+        <!-- Listings Grid -->
+        <div class="listings-grid" id="listings-grid">
+          <!-- Cards rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-state__icon" aria-hidden="true">⚡</div>
+          <h3>No matching demo profiles found</h3>
+          <p>Try adjusting your search query, category filter, or status selection.</p>
+          <button type="button" class="btn btn--primary" id="empty-reset-btn">Show All Demo Profiles</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How This Demo Works -->
+    <section class="info-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">SAFE SHOWCASE ARCHITECTURE</span>
+            <h2 class="section-title">How the Demo Marketplace Works</h2>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-card__icon">🛡️</div>
+            <h3>Zero Credential Handling</h3>
+            <p>
+              Built strictly as a UI/UX showcase. There are no account login forms, no OTP inputs,
+              and no account binding or transfer mechanisms.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon">💬</div>
+            <h3>Configurable WhatsApp Enquiry</h3>
+            <p>
+              Each card formats a clean enquiry message with profile code &amp; title to a
+              configurable placeholder WhatsApp number editable in Admin Demo.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon">📱</div>
+            <h3>Simulated UPI Checkout UI</h3>
+            <p>
+              Preview a neon QR &amp; UPI app selector flow with simulated order receipts. No live
+              payment gateways or bank transactions are executed.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__icon">⚙️</div>
+            <h3>Live Local Admin Dashboard</h3>
+            <p>
+              Create, edit, filter, or remove fictional demo listings and update store config in
+              real time using browser <code>localStorage</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">STORE INFORMATION</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are the profiles listed on RC ASVIN FF STORE real?</summary>
+            <p>
+              No. All profiles, UID codes, vault counts, prices, and stats displayed on this site
+              are purely fictional sample entries created to showcase the store interface.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Does the Demo UPI Checkout process real payments?</summary>
+            <p>
+              No. The UPI checkout modal is a non-processing UI mockup. Clicking "Simulate Demo
+              Payment" generates a local demo receipt in your browser without initiating any
+              financial transfer.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I change the WhatsApp placeholder phone number?</summary>
+            <p>
+              Click <strong>Admin Demo</strong> in the top navigation bar, go to the
+              <strong>Store Settings</strong> tab, enter your desired WhatsApp number (with country
+              code), and save. You can also edit <code>js/config.js</code> directly.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Are my Admin Dashboard changes saved?</summary>
+            <p>
+              Yes, changes to listings, settings, and simulated orders persist in your browser's
+              <code>localStorage</code>. You can restore the original fictional dataset anytime via
+              <strong>Reset Demo Data</strong>.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo-row">
+          <span class="brand__emblem brand__emblem--sm">
+            <img src="assets/logo.jpg" alt="RC ASVIN FF STORE Logo" class="brand__logo-img" />
+          </span>
+          <strong id="footer-store-name">RC ASVIN FF STORE</strong>
+        </div>
+        <p>
+          Fictional Free Fire gaming-profile showcase &amp; UI demo marketplace. Not affiliated with
+          Garena. No real account sales, credentials, OTPs, or payments are handled.
+        </p>
+      </div>
+      <div class="footer__links">
+        <a href="#marketplace">Vault</a>
+        <a href="#how-it-works">Demo Guide</a>
+        <button type="button" class="link-btn" id="footer-admin-btn">Admin Demo</button>
+        <button type="button" class="link-btn" id="footer-whatsapp-btn">WhatsApp Enquiry</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Button -->
+  <button type="button" class="fab-whatsapp" id="fab-whatsapp-btn" aria-label="Open WhatsApp Demo Enquiry">
+    <span aria-hidden="true">💬</span>
+    <span class="fab-whatsapp__label">Enquire</span>
+  </button>
+
+  <!-- MODAL 1: Profile Detail Showcase Modal -->
+  <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal modal--lg">
+      <button type="button" class="modal__close" data-close-modal="detail-modal" aria-label="Close modal">✕</button>
+      <div class="detail-layout">
+        <div class="detail-layout__media">
+          <div class="detail-art" id="detail-art" title="Click to zoom full screenshot"></div>
+          <button type="button" class="btn btn--outline btn--sm btn--full detail-zoom-btn" id="detail-zoom-btn">
+            🔍 View Fullscreen Screenshot
+          </button>
+          <div class="detail-badges" id="detail-badges"></div>
+        </div>
+        <div class="detail-layout__info">
+          <div class="detail-code-row">
+            <span class="code-chip" id="detail-code">#FF-000</span>
+            <span class="status-chip" id="detail-status">Available</span>
+          </div>
+          <h2 class="detail-title" id="detail-title">Profile Title</h2>
+          <p class="detail-desc" id="detail-desc"></p>
+
+          <div class="detail-metrics" id="detail-metrics"></div>
+
+          <div class="detail-vault">
+            <h3>Example Free Fire Account Details</h3>
+            <div class="ff-spec-grid" id="detail-ff-specs"></div>
+          </div>
+
+          <div class="detail-vault">
+            <h3>Evo Gun Skins &amp; Rare Bundles</h3>
+            <ul class="vault-tags" id="detail-evos-list"></ul>
+            <ul class="vault-tags vault-tags--purple" id="detail-bundles-list"></ul>
+          </div>
+
+          <div class="detail-vault">
+            <h3>Fictional Vault Highlights</h3>
+            <ul class="vault-tags" id="detail-highlights"></ul>
+          </div>
+
+          <div class="detail-footer">
+            <div>
+              <span class="price-label">Showcase Demo Value</span>
+              <div class="price-value price-value--lg" id="detail-price">₹0</div>
+            </div>
+            <div class="detail-footer__actions">
+              <button type="button" class="btn btn--whatsapp" id="detail-whatsapp-btn">
+                WhatsApp Enquiry
+              </button>
+              <button type="button" class="btn btn--primary" id="detail-checkout-btn">
+                Demo UPI Checkout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Demo UPI Checkout Modal (Non-Processing) -->
+  <div class="modal-backdrop" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-heading">
+    <div class="modal modal--md">
+      <button type="button" class="modal__close" data-close-modal="checkout-modal" aria-label="Close checkout modal">✕</button>
+
+      <div class="demo-alert">
+        <strong>SIMULATED DEMO CHECKOUT:</strong> UI preview only. No real UPI payment, money
+        transfer, or account delivery occurs.
+      </div>
+
+      <div id="checkout-step-pay">
+        <div class="modal__header">
+          <span class="section-kicker">NON-PROCESSING PAYMENT UI</span>
+          <h2 id="checkout-heading">Demo UPI Checkout</h2>
+        </div>
+
+        <div class="checkout-summary" id="checkout-summary">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="upi-apps">
+          <span class="field-label">Select Demo UPI App</span>
+          <div class="upi-apps__grid" id="upi-app-options">
+            <button type="button" class="upi-app active" data-upi-app="GPay Demo">GPay Demo</button>
+            <button type="button" class="upi-app" data-upi-app="PhonePe Demo">PhonePe Demo</button>
+            <button type="button" class="upi-app" data-upi-app="Paytm Demo">Paytm Demo</button>
+            <button type="button" class="upi-app" data-upi-app="BHIM Demo">BHIM Demo</button>
+          </div>
+        </div>
+
+        <div class="upi-qr-box">
+          <div class="upi-qr-box__svg" aria-label="Fictional Demo QR Code">
+            <!-- Crisp Non-Scannable Demo QR Pattern -->
+            <svg viewBox="0 0 120 120" fill="none">
+              <rect width="120" height="120" rx="10" fill="#ffffff" />
+              <rect x="10" y="10" width="28" height="28" rx="4" stroke="#0c0c14" stroke-width="5" />
+              <rect x="19" y="19" width="10" height="10" fill="#ff1e42" />
+              <rect x="82" y="10" width="28" height="28" rx="4" stroke="#0c0c14" stroke-width="5" />
+              <rect x="91" y="19" width="10" height="10" fill="#7b2cbf" />
+              <rect x="10" y="82" width="28" height="28" rx="4" stroke="#0c0c14" stroke-width="5" />
+              <rect x="19" y="91" width="10" height="10" fill="#0c0c14" />
+              <rect x="46" y="14" width="8" height="8" fill="#0c0c14" />
+              <rect x="62" y="14" width="8" height="8" fill="#0c0c14" />
+              <rect x="46" y="30" width="16" height="8" fill="#0c0c14" />
+              <rect x="14" y="48" width="12" height="8" fill="#0c0c14" />
+              <rect x="34" y="48" width="18" height="18" rx="3" fill="#ff1e42" />
+              <rect x="58" y="46" width="14" height="10" fill="#7b2cbf" />
+              <rect x="80" y="48" width="26" height="8" fill="#0c0c14" />
+              <rect x="48" y="72" width="12" height="12" fill="#0c0c14" />
+              <rect x="68" y="66" width="14" height="14" fill="#0c0c14" />
+              <rect x="90" y="68" width="16" height="16" fill="#ff1e42" />
+              <rect x="48" y="92" width="20" height="14" fill="#7b2cbf" />
+              <rect x="76" y="94" width="28" height="12" fill="#0c0c14" />
+              <rect x="26" y="48" width="84" height="24" rx="4" transform="translate(-8 0)" fill="rgba(12,12,20,0.88)" />
+              <text x="60" y="64" text-anchor="middle" fill="#ffffff" font-family="Orbitron, sans-serif" font-size="10" font-weight="700">
+                DEMO ONLY
+              </text>
+            </svg>
+          </div>
+          <div class="upi-qr-box__details">
+            <span class="field-label">Placeholder UPI ID</span>
+            <div class="copy-row">
+              <code id="checkout-upi-id">rcasvin.demo@okaxis</code>
+              <button type="button" class="btn btn--ghost btn--xs" id="copy-upi-btn">Copy</button>
+            </div>
+            <p class="muted-note">
+              This QR graphic is purely decorative and cannot be scanned for real payment.
+            </p>
+          </div>
+        </div>
+
+        <label class="form-field">
+          <span class="field-label">Your Display Name (Optional Demo Receipt Name)</span>
+          <input type="text" id="checkout-buyer-name" class="input-control" placeholder="e.g. CyberPlayer_07" maxlength="40" />
+        </label>
+
+        <div class="checkout-actions">
+          <button type="button" class="btn btn--ghost" data-close-modal="checkout-modal">Cancel</button>
+          <button type="button" class="btn btn--primary" id="simulate-pay-btn">
+            Simulate Demo Payment
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulated Receipt Step -->
+      <div id="checkout-step-success" hidden>
+        <div class="receipt-card">
+          <div class="receipt-card__check" aria-hidden="true">✓</div>
+          <span class="badge badge--purple">SIMULATED DEMO RECEIPT</span>
+          <h3>Demo Order Recorded</h3>
+          <p class="muted-note">
+            No real funds were charged. This simulated receipt has been logged in your local Admin
+            Demo Orders tab.
+          </p>
+          <div class="receipt-details" id="receipt-details"></div>
+          <div class="checkout-actions">
+            <button type="button" class="btn btn--whatsapp" id="receipt-whatsapp-btn">
+              Share Demo Receipt on WhatsApp
+            </button>
+            <button type="button" class="btn btn--primary" data-close-modal="checkout-modal">
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Demo Admin Dashboard -->
+  <div class="modal-backdrop" id="admin-modal" hidden role="dialog" aria-modal="true" aria-labelledby="admin-heading">
+    <div class="modal modal--xl">
+      <button type="button" class="modal__close" data-close-modal="admin-modal" aria-label="Close admin dashboard">✕</button>
+
+      <div class="admin-header">
+        <div>
+          <span class="section-kicker">LOCAL BROWSER STORAGE DEMO</span>
+          <h2 id="admin-heading">RC ASVIN FF STORE — Admin Demo Dashboard</h2>
+        </div>
+        <div class="admin-header__actions">
+          <button type="button" class="btn btn--outline btn--sm" id="lock-admin-btn">
+            🔒 Lock Admin
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="reset-demo-data-btn">
+            Reset Demo Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin KPI Row -->
+      <div class="admin-kpis" id="admin-kpis"></div>
+
+      <!-- Admin Sub-Tabs -->
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-admin-tab="listings">
+          Manage Listings
+        </button>
+        <button type="button" class="admin-tab" data-admin-tab="editor" id="admin-editor-tab-btn">
+          + Add / Edit Listing
+        </button>
+        <button type="button" class="admin-tab" data-admin-tab="orders">
+          Simulated Orders
+        </button>
+        <button type="button" class="admin-tab" data-admin-tab="settings">
+          Store &amp; WhatsApp Settings
+        </button>
+      </div>
+
+      <!-- Tab 1: Listings Table -->
+      <div class="admin-panel" id="admin-tab-listings">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Profile Title</th>
+                <th>Category</th>
+                <th>Level / Rank</th>
+                <th>Demo Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-listings-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Add / Edit Form -->
+      <div class="admin-panel" id="admin-tab-editor" hidden>
+        <form id="admin-listing-form" class="admin-form">
+          <input type="hidden" id="edit-listing-id" />
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="field-label">Profile Title *</span>
+              <input type="text" id="form-title" class="input-control" required placeholder="e.g. Crimson Draconic Evo Vault" maxlength="60" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Demo Code *</span>
+              <input type="text" id="form-code" class="input-control" required placeholder="e.g. #FF-904" maxlength="16" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Category *</span>
+              <select id="form-category" class="select-control" required>
+                <option value="Evo Max">Evo Max</option>
+                <option value="Grandmaster">Grandmaster</option>
+                <option value="Old OG">Old OG</option>
+                <option value="Criminal & Bundles">Criminal &amp; Bundles</option>
+                <option value="Budget">Budget</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Rank Tier *</span>
+              <input type="text" id="form-rank" class="input-control" required placeholder="e.g. Grandmaster S42" maxlength="30" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Level *</span>
+              <input type="number" id="form-level" class="input-control" required min="1" max="100" value="75" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Demo Showcase Price (₹3,000 – ₹1,00,000) *</span>
+              <input type="number" id="form-price" class="input-control" required min="3000" max="100000" value="5000" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Example Demo IGN</span>
+              <input type="text" id="form-ign" class="input-control" placeholder="e.g. RCxASVIN_PRO" maxlength="32" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Example Fictional UID</span>
+              <input type="text" id="form-uid" class="input-control" placeholder="e.g. DEMO-5012-9000" maxlength="24" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">CS Rank &amp; Passes</span>
+              <input type="text" id="form-cs-rank" class="input-control" placeholder="e.g. Grandmaster 3★ • 18x Passes" maxlength="40" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Evo Guns Count</span>
+              <input type="number" id="form-evos" class="input-control" min="0" max="50" value="5" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Vault Bundles Count</span>
+              <input type="number" id="form-bundles" class="input-control" min="1" max="999" value="140" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Status Badge</span>
+              <select id="form-status" class="select-control">
+                <option value="Available">Available</option>
+                <option value="Featured">Featured</option>
+                <option value="Hot">Hot</option>
+                <option value="Reserved">Reserved</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Card Neon Theme</span>
+              <select id="form-theme" class="select-control">
+                <option value="crimson">Crimson Fire</option>
+                <option value="purple">Neon Violet</option>
+                <option value="cyber">Crimson × Violet Hybrid</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="form-field">
+            <span class="field-label">Showcase Image Path / URL (optional)</span>
+            <input type="text" id="form-image" class="input-control" placeholder="e.g. assets/accounts/acc-5000.jpg" />
+          </label>
+
+          <label class="form-field">
+            <span class="field-label">Evo Guns (comma-separated)</span>
+            <input type="text" id="form-evo-list" class="input-control" placeholder="e.g. Draco AK Lv.7 Max, Cobra MP40 Lv.7 Max" />
+          </label>
+
+          <label class="form-field">
+            <span class="field-label">Rare Bundles (comma-separated)</span>
+            <input type="text" id="form-bundle-list" class="input-control" placeholder="e.g. Red Criminal Demo, S1 Sakura Mask, Bunny Warrior" />
+          </label>
+
+          <label class="form-field">
+            <span class="field-label">Highlights / Tags (comma-separated)</span>
+            <input type="text" id="form-highlights" class="input-control" placeholder="e.g. Draco AK Lv.7, Cobra MP40 Max, Sakura Mask, 18K Likes" />
+          </label>
+
+          <label class="form-field">
+            <span class="field-label">Showcase Description</span>
+            <textarea id="form-description" class="input-control textarea-control" rows="3" placeholder="Fictional description for showcase preview only..."></textarea>
+          </label>
+
+          <div class="admin-form__actions">
+            <button type="button" class="btn btn--ghost" id="cancel-edit-btn">Clear / Cancel</button>
+            <button type="submit" class="btn btn--primary" id="save-listing-btn">Save Fictional Listing</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 3: Simulated Orders -->
+      <div class="admin-panel" id="admin-tab-orders" hidden>
+        <div class="admin-orders-header">
+          <p class="muted-note">
+            Orders created via the simulated Demo UPI Checkout appear here (local browser memory only).
+          </p>
+          <button type="button" class="btn btn--ghost btn--xs" id="clear-orders-btn">Clear Orders</button>
+        </div>
+        <div id="admin-orders-list" class="orders-list"></div>
+      </div>
+
+      <!-- Tab 4: Store & WhatsApp Settings -->
+      <div class="admin-panel" id="admin-tab-settings" hidden>
+        <form id="admin-settings-form" class="admin-form">
+          <div class="form-grid">
+            <label class="form-field">
+              <span class="field-label">Store Display Name</span>
+              <input type="text" id="setting-store-name" class="input-control" required maxlength="40" />
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">WhatsApp Placeholder Phone Number (Digits with Country Code)</span>
+              <input type="text" id="setting-whatsapp-number" class="input-control" required placeholder="919000000000" maxlength="20" />
+              <span class="field-hint">Used to build wa.me enquiry links (e.g. 919000000000).</span>
+            </label>
+
+            <label class="form-field">
+              <span class="field-label">Demo UPI ID (Display Only)</span>
+              <input type="text" id="setting-upi-id" class="input-control" required placeholder="rcasvin.demo@okaxis" maxlength="50" />
+            </label>
+          </div>
+
+          <div class="admin-form__actions">
+            <button type="submit" class="btn btn--primary">Save Store Settings</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Fullscreen Screenshot Lightbox -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-wrap">
+      <button type="button" class="modal__close lightbox-close" data-close-modal="lightbox-modal" aria-label="Close image preview">✕</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Full Free Fire Account Screenshot" />
+      <div class="lightbox-bar">
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <span id="lightbox-price" class="badge badge--fire"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Admin Demo Password Lock -->
+  <div class="modal-backdrop" id="admin-auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="admin-auth-heading">
+    <div class="modal modal--sm">
+      <button type="button" class="modal__close" data-close-modal="admin-auth-modal" aria-label="Close admin login">✕</button>
+      <div class="auth-gate">
+        <div class="brand__emblem brand__emblem--lg">
+          <img src="assets/logo.jpg" alt="RC ASVIN FF STORE Logo" class="brand__logo-img" />
+        </div>
+        <span class="section-kicker">PROTECTED DEMO PANEL</span>
+        <h2 id="admin-auth-heading">Admin Access Required</h2>
+        <p class="muted-note">
+          Enter the store admin password to unlock the local Admin Demo Dashboard.
+        </p>
+
+        <form id="admin-auth-form" class="auth-gate__form">
+          <label class="form-field">
+            <span class="field-label">Admin Password</span>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="admin-password-input"
+                class="input-control"
+                placeholder="Enter admin password..."
+                autocomplete="off"
+                required
+              />
+              <button type="button" class="btn btn--ghost btn--xs" id="toggle-admin-pass-btn" aria-label="Show or hide password">
+                Show
+              </button>
+            </div>
+          </label>
+          <p class="auth-error" id="admin-auth-error" hidden>
+            Incorrect password. Please try again.
+          </p>
+          <div class="checkout-actions">
+            <button type="button" class="btn btn--ghost" data-close-modal="admin-auth-modal">Cancel</button>
+            <button type="submit" class="btn btn--primary">Unlock Admin</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (deferred, classic script tags for both file:// and http:// compatibility) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
